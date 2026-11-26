@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Budżet+ | Transakcje</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="clarity.js" defer></script>
+    <script src="analytics.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Budżet+</h1>
+        <nav aria-label="Nawigacja"><a href="index.html">Pulpit</a><a href="transakcje.html">Transakcje</a><a
+                href="raporty.html">Raporty</a></nav>
+    </header>
+    <main>
+        <section>
+            <h2>Nowa transakcja</h2>
+            <form id="f"><label for="n">Nazwa</label><input id="n" required placeholder="Zakupy"><label for="a">Kwota
+                    (zł)</label><input id="a" type="number" min="0.01" step="0.01" required><label
+                    for="k">Kategoria</label><select id="k">
+                    <option>Żywność</option>
+                    <option>Transport</option>
+                    <option>Inne</option>
+                </select>
+                <p><button>Zapisz wydatek</button></p>
+                <p id="result" role="status"></p>
+            </form>
+        </section>
+        <section class="long">
+            <h2>Ostatnie wydatki</h2>
+            <p>Zakupy spożywcze – 45 zł</p>
+            <p>Bilet – 12 zł</p>
+            <p>Obiad – 30 zł</p>
+        </section>
+        <section class="long">
+            <h2>Historia transakcji</h2>
+            <p>Przeglądaj swoje operacje z ostatnich miesięcy.</p>
+        </section>
+    </main>
+    <footer>Budżet+</footer>
+    <script>document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); document.getElementById('result').textContent = 'Wydatek został dodany.' })</script>
+</body>
+
+</html>
